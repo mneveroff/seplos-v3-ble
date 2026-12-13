@@ -30,6 +30,9 @@ A missing or corrupt reply aborts the snapshot with a nonzero exit status.
 
 The stack reports pack count, cycles, SOC and SOH in percent, voltage in volts and signed current in amps.
 Negative current indicates discharge on the tested system.
+The recommended currents are separate BMS readings at stack and pack level.
+They do not establish what a connected inverter received over CAN.
+The stack online and protected masks are raw unsigned integers.
 Each pack includes capacity in Ah, 16 cell voltages in mV, spread, temperatures in °C, switch states and decoded flags.
 Cell numbers start at one.
 The raw PIC field preserves status bits that have no decoded label.

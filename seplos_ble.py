@@ -144,6 +144,10 @@ def stack(body):
         raise ValueError("Unexpected pack count")
     return {
         "pack_count": r[22],
+        "recommended_charge_a": (r[18] + 65536 * r[19]) / 10,
+        "recommended_discharge_a": (r[16] + 65536 * r[17]) / 10,
+        "online_mask": r[12] + 65536 * r[13],
+        "protected_mask": r[14] + 65536 * r[15],
         "cycles": r[23],
         "soc": r[24] / 10,
         "soh": r[25] / 10,
@@ -183,6 +187,8 @@ def pack(index, status, cells, flags):
         "current": r[1] / 100,
         "remaining_ah": r[2] / 100,
         "capacity_ah": r[3] / 100,
+        "recommended_charge_a": r[16],
+        "recommended_discharge_a": r[15],
         "soc": r[5] / 10,
         "soh": r[6] / 10,
         "cycles": r[7],

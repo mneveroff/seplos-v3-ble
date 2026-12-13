@@ -26,6 +26,19 @@ class Decoder(unittest.TestCase):
         with self.assertRaises(ValueError):
             b.stack(bytes(52))
 
+    def test_current_recommendations(self):
+        data = [0] * 26
+        data[12:20] = [15, 0, 8, 0, 3200, 0, 135, 0]
+        data[22] = 4
+        result = b.stack(struct.pack(">26H", *data))
+        self.assertEqual(result["recommended_charge_a"], 13.5)
+        self.assertEqual(result["recommended_discharge_a"], 320)
+        self.assertEqual(result["protected_mask"], 8)
+        status = struct.pack(">17H", *([0] * 15), 80, 0)
+        p = b.pack(4, status, bytes(52), bytes(18))
+        self.assertEqual(p["recommended_charge_a"], 0)
+        self.assertEqual(p["recommended_discharge_a"], 80)
+
     def test_pack(self):
         flags = bytearray(18)
         flags[2] = 8
