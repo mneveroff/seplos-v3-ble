@@ -7,6 +7,8 @@ No USB cable, MQTT broker or Home Assistant installation is required.
 Tested on Linux with BlueZ and Bleak 3.0.2 against a Fogstar Energy Stackable system with four 5.12 kWh packs.
 Compatibility with other firmware and models is unconfirmed.
 
+For continuous reading, MQTT discovery and USB comparison, see the [Home Assistant Bluetooth app](https://github.com/mneveroff/home-assistant-apps/tree/main/seplos_ble).
+
 ## Run
 
 Use Python 3.11 or newer on a machine with a working BLE adapter.
