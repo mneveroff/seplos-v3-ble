@@ -6,6 +6,7 @@ import json
 import os
 import struct
 import sys
+from contextlib import asynccontextmanager
 
 # Only these four read operations are supported. Coil counts are in bits.
 BLOCKS = {
@@ -208,7 +209,9 @@ def pack(index, status, cells, flags):
     }
 
 
-async def snapshot():
+@asynccontextmanager
+async def connection():
+    """Yield a callable that reads one validated stack, then disconnect on exit."""
     from bleak import BleakClient, BleakScanner
     from bleak.uuids import normalize_uuid_str as uuid
 
@@ -230,14 +233,24 @@ async def snapshot():
         async def send(msg):
             await client.write_gatt_char(uuid("fff2"), msg, response=False)
 
-        data = stack(await read(send, q, 0, "stack"))
-        data["packs"] = []
-        for i in range(1, data["pack_count"] + 1):
-            blocks = [
-                await read(send, q, i, key) for key in ("status", "cells", "flags")
-            ]
-            data["packs"].append(pack(i, *blocks))
-        data["completed_utc"] = datetime.datetime.now(datetime.UTC).isoformat()
+        async def collect():
+            started = datetime.datetime.now(datetime.UTC)
+            data = stack(await read(send, q, 0, "stack"))
+            blocks = {}
+            for i in range(1, data["pack_count"] + 1):
+                blocks[i] = [
+                    await read(send, q, i, key) for key in ("status", "cells", "flags")
+                ]
+            data["completed_utc"] = datetime.datetime.now(datetime.UTC).isoformat()
+            return started.timestamp(), data, blocks
+
+        yield collect
+
+
+async def snapshot():
+    async with connection() as collect:
+        _, data, blocks = await collect()
+        data["packs"] = [pack(i, *values) for i, values in blocks.items()]
         return data
 
 
