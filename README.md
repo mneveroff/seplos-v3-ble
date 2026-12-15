@@ -1,33 +1,29 @@
 # Seplos V3 battery monitoring over Bluetooth (BLE)
 
 Check each pack’s charge, temperature and cell voltages over one Bluetooth Low Energy connection.
-Use Python for a single snapshot or the Home Assistant app for continuous MQTT monitoring.
+The Home Assistant app publishes readings continuously over MQTT.
+
+[Install in Home Assistant](#installation) · [Compatibility](#battery-compatibility) · [Dashboard YAML](examples/dashboard.yaml) · [Python snapshot](#run)
 
 ![Bluetooth readings for four packs with charge bars, power, temperature, balancing and cell voltages](docs/bluetooth.png)
 
 **Tested on four Fogstar Energy Stackable 5.12 kWh batteries.**
 One connection to the master returned all 64 cell voltages without a USB cable.
 
-[Check compatibility](#battery-compatibility) · [Home Assistant app](https://github.com/mneveroff/home-assistant-apps/tree/main/seplos_ble) · [Python setup](#run) · [Dashboard YAML](examples/dashboard.yaml) · [Installation screenshots](docs/install/README.md)
+## Installation
 
-## Add inverter readings
+Use **Home Assistant OS** with a running MQTT broker and the [MQTT integration](https://www.home-assistant.io/integrations/mqtt/).
+If you need a broker, install **Mosquitto broker** from **Settings → Apps → Install app**, start it and confirm MQTT under **Settings → Devices & services**.
 
-![Unified dashboard with solar production, household demand, grid flow and four battery packs](docs/unified.png)
+[![Add the app repository to Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fmneveroff%2Fhome-assistant-apps)
 
-[Unified dashboard YAML](examples/unified.yaml) · [All four demo views](https://github.com/mneveroff/home-assistant-apps/tree/main/examples/demo)
+1. Click the button and confirm **Add**. To add it manually, open **Settings → Apps → Install app → ⋮ → Repositories**, paste `https://github.com/mneveroff/home-assistant-apps` and select **Add**.
+2. Open **Settings → Apps → Install app**, search for **Seplos V3 Bluetooth** and select **Install**. Leave the MQTT host blank if you use the Mosquitto app.
+3. Use a Bluetooth adapter on the Home Assistant host. Disconnect the phone app, start with the device name blank and [scan for the stack](#bluetooth-setup). Paste the confirmed name into **Configuration**.
+4. For Bluetooth alone, stop any existing USB publisher, choose **primary** and set the pack count. To keep USB running, leave **shadow** selected. Shadow mode skips MQTT discovery.
+5. Save and restart. Check **Log** for fresh readings. In primary mode, find the packs under **Settings → Devices & services → MQTT**.
 
-Choose one source for the inverter readings.
-The battery cards stay the same.
-
-- **[E-Linter Local](https://github.com/mneveroff/sunsynk-elinter-local)** supplies the solar, house and grid readings shown here using a compatible Ethernet logger.
-  The example uses its default entity IDs.
-- **[KellerZA Sunsynk](https://github.com/kellerza/sunsynk)** reads a compatible inverter over RS485 Modbus and publishes to MQTT.
-  Use the [Modbus dashboard YAML](examples/unified-modbus.yaml) for a single signed grid reading.
-  It uses the `ss_` prefix and `sensor.ss_grid_ct_power` from the tested setup.
-  Match the entity IDs to your installation and verify the sign against a known import or export.
-
-The Unified screenshot uses [Seplos USB](https://github.com/mneveroff/seplos-v3-rs485).
-Bluetooth in primary mode supplies the same battery entities.
+[Configuration guide](https://github.com/mneveroff/home-assistant-apps/blob/main/seplos_ble/DOCS.md) · [Installation screenshots](docs/install/README.md) · [Dashboard YAML](examples/dashboard.yaml)
 
 ## Battery compatibility
 
@@ -54,6 +50,25 @@ The [aiobmsble Seplos driver](https://github.com/patman15/aiobmsble/blob/main/ai
 A complete snapshot still needs all four reads.
 
 </details>
+
+## Add inverter readings
+
+![Unified dashboard with solar production, household demand, grid flow and four battery packs](docs/unified.png)
+
+[Unified dashboard YAML](examples/unified.yaml) · [All four demo views](https://github.com/mneveroff/home-assistant-apps/tree/main/examples/demo)
+
+Choose one source for the inverter readings.
+The battery cards stay the same.
+
+- **[E-Linter Local](https://github.com/mneveroff/sunsynk-elinter-local)** supplies the solar, house and grid readings shown here using a compatible Ethernet logger.
+  The example uses its default entity IDs.
+- **[KellerZA Sunsynk](https://github.com/kellerza/sunsynk)** reads a compatible inverter over RS485 Modbus and publishes to MQTT.
+  Use the [Modbus dashboard YAML](examples/unified-modbus.yaml) for a single signed grid reading.
+  It uses the `ss_` prefix and `sensor.ss_grid_ct_power` from the tested setup.
+  Match the entity IDs to your installation and verify the sign against a known import or export.
+
+The Unified screenshot uses [Seplos USB](https://github.com/mneveroff/seplos-v3-rs485).
+Bluetooth in primary mode supplies the same battery entities.
 
 ## Bluetooth setup
 
