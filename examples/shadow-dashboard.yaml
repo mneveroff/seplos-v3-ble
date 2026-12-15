@@ -1,0 +1,540 @@
+views:
+- title: BLE
+  path: bluetooth
+  type: sections
+  max_columns: 2
+  badges:
+  - type: entity
+    entity: sensor.ble_shadow_packs_reporting
+    name: Packs
+    show_name: true
+    show_icon: true
+    show_state: true
+    icon: mdi:bluetooth
+    color: teal
+  - type: entity
+    entity: sensor.ble_shadow_soc
+    name: Charge
+    show_name: true
+    show_icon: true
+    show_state: true
+    icon: mdi:battery
+    color: teal
+  - type: entity
+    entity: sensor.ble_shadow_voltage
+    name: Voltage
+    show_name: true
+    show_icon: true
+    show_state: true
+    icon: mdi:sine-wave
+    color: blue
+  - type: entity
+    entity: sensor.ble_shadow_cell_delta_max_mv
+    name: Spread
+    show_name: true
+    show_icon: true
+    show_state: true
+    icon: mdi:arrow-expand-vertical
+    color: purple
+  sections:
+  - type: grid
+    cards:
+    - type: heading
+      heading: Pack 1
+      heading_style: title
+      icon: mdi:bluetooth
+      badges: []
+    - type: tile
+      entity: sensor.ble_shadow_pack1_soc
+      name: State of charge
+      icon: mdi:battery
+      color: teal
+      grid_options:
+        columns: 12
+      features:
+      - type: bar-gauge
+        min: 0
+        max: 100
+      features_position: bottom
+    - type: tile
+      entity: sensor.ble_shadow_pack1_soc
+      name: Power
+      icon: mdi:lightning-bolt
+      color: amber
+      grid_options:
+        columns: 6
+      state_content:
+      - power_display
+      tap_action:
+        action: more-info
+    - type: tile
+      entity: sensor.ble_shadow_pack1_soc
+      name: Hottest cell
+      icon: mdi:thermometer
+      color: deep-orange
+      grid_options:
+        columns: 6
+      state_content:
+      - temperature_display
+      tap_action:
+        action: more-info
+    - type: tile
+      entity: sensor.ble_shadow_pack1_soc
+      name: Cell spread
+      icon: mdi:arrow-expand-vertical
+      color: blue
+      grid_options:
+        columns: 6
+      state_content:
+      - spread_display
+      tap_action:
+        action: more-info
+    - type: tile
+      entity: sensor.ble_shadow_pack1_soc
+      name: Balancing
+      icon: mdi:scale-balance
+      color: purple
+      grid_options:
+        columns: 6
+      state_content:
+      - balancing_display
+      tap_action:
+        action: more-info
+    - type: markdown
+      text_only: true
+      content: '{% if has_value(''sensor.ble_shadow_pack1_soc'') %}{{ state_attr(''sensor.ble_shadow_pack1_soc'',
+        ''state_label'') | title }} · {% if state_attr(''sensor.ble_shadow_pack1_soc'',''problem'') %}**Check pack**{%
+        elif state_attr(''sensor.ble_shadow_pack1_soc'',''alarm_text'') == ''none'' %}OK{% endif %}{% if state_attr(''sensor.ble_shadow_pack1_soc'',''alarm_text'')
+        != ''none'' %} · {{ state_attr(''sensor.ble_shadow_pack1_soc'',''alarm_text'') }}{% endif %}{% else %}Waiting
+        for Bluetooth{% endif %}'
+  - type: grid
+    cards:
+    - type: heading
+      heading: Pack 2
+      heading_style: title
+      icon: mdi:bluetooth
+      badges: []
+    - type: tile
+      entity: sensor.ble_shadow_pack2_soc
+      name: State of charge
+      icon: mdi:battery
+      color: teal
+      grid_options:
+        columns: 12
+      features:
+      - type: bar-gauge
+        min: 0
+        max: 100
+      features_position: bottom
+    - type: tile
+      entity: sensor.ble_shadow_pack2_soc
+      name: Power
+      icon: mdi:lightning-bolt
+      color: amber
+      grid_options:
+        columns: 6
+      state_content:
+      - power_display
+      tap_action:
+        action: more-info
+    - type: tile
+      entity: sensor.ble_shadow_pack2_soc
+      name: Hottest cell
+      icon: mdi:thermometer
+      color: deep-orange
+      grid_options:
+        columns: 6
+      state_content:
+      - temperature_display
+      tap_action:
+        action: more-info
+    - type: tile
+      entity: sensor.ble_shadow_pack2_soc
+      name: Cell spread
+      icon: mdi:arrow-expand-vertical
+      color: blue
+      grid_options:
+        columns: 6
+      state_content:
+      - spread_display
+      tap_action:
+        action: more-info
+    - type: tile
+      entity: sensor.ble_shadow_pack2_soc
+      name: Balancing
+      icon: mdi:scale-balance
+      color: purple
+      grid_options:
+        columns: 6
+      state_content:
+      - balancing_display
+      tap_action:
+        action: more-info
+    - type: markdown
+      text_only: true
+      content: '{% if has_value(''sensor.ble_shadow_pack2_soc'') %}{{ state_attr(''sensor.ble_shadow_pack2_soc'',
+        ''state_label'') | title }} · {% if state_attr(''sensor.ble_shadow_pack2_soc'',''problem'') %}**Check pack**{%
+        elif state_attr(''sensor.ble_shadow_pack2_soc'',''alarm_text'') == ''none'' %}OK{% endif %}{% if state_attr(''sensor.ble_shadow_pack2_soc'',''alarm_text'')
+        != ''none'' %} · {{ state_attr(''sensor.ble_shadow_pack2_soc'',''alarm_text'') }}{% endif %}{% else %}Waiting
+        for Bluetooth{% endif %}'
+  - type: grid
+    cards:
+    - type: heading
+      heading: Pack 3
+      heading_style: title
+      icon: mdi:bluetooth
+      badges: []
+    - type: tile
+      entity: sensor.ble_shadow_pack3_soc
+      name: State of charge
+      icon: mdi:battery
+      color: teal
+      grid_options:
+        columns: 12
+      features:
+      - type: bar-gauge
+        min: 0
+        max: 100
+      features_position: bottom
+    - type: tile
+      entity: sensor.ble_shadow_pack3_soc
+      name: Power
+      icon: mdi:lightning-bolt
+      color: amber
+      grid_options:
+        columns: 6
+      state_content:
+      - power_display
+      tap_action:
+        action: more-info
+    - type: tile
+      entity: sensor.ble_shadow_pack3_soc
+      name: Hottest cell
+      icon: mdi:thermometer
+      color: deep-orange
+      grid_options:
+        columns: 6
+      state_content:
+      - temperature_display
+      tap_action:
+        action: more-info
+    - type: tile
+      entity: sensor.ble_shadow_pack3_soc
+      name: Cell spread
+      icon: mdi:arrow-expand-vertical
+      color: blue
+      grid_options:
+        columns: 6
+      state_content:
+      - spread_display
+      tap_action:
+        action: more-info
+    - type: tile
+      entity: sensor.ble_shadow_pack3_soc
+      name: Balancing
+      icon: mdi:scale-balance
+      color: purple
+      grid_options:
+        columns: 6
+      state_content:
+      - balancing_display
+      tap_action:
+        action: more-info
+    - type: markdown
+      text_only: true
+      content: '{% if has_value(''sensor.ble_shadow_pack3_soc'') %}{{ state_attr(''sensor.ble_shadow_pack3_soc'',
+        ''state_label'') | title }} · {% if state_attr(''sensor.ble_shadow_pack3_soc'',''problem'') %}**Check pack**{%
+        elif state_attr(''sensor.ble_shadow_pack3_soc'',''alarm_text'') == ''none'' %}OK{% endif %}{% if state_attr(''sensor.ble_shadow_pack3_soc'',''alarm_text'')
+        != ''none'' %} · {{ state_attr(''sensor.ble_shadow_pack3_soc'',''alarm_text'') }}{% endif %}{% else %}Waiting
+        for Bluetooth{% endif %}'
+  - type: grid
+    cards:
+    - type: heading
+      heading: Pack 4
+      heading_style: title
+      icon: mdi:bluetooth
+      badges: []
+    - type: tile
+      entity: sensor.ble_shadow_pack4_soc
+      name: State of charge
+      icon: mdi:battery
+      color: teal
+      grid_options:
+        columns: 12
+      features:
+      - type: bar-gauge
+        min: 0
+        max: 100
+      features_position: bottom
+    - type: tile
+      entity: sensor.ble_shadow_pack4_soc
+      name: Power
+      icon: mdi:lightning-bolt
+      color: amber
+      grid_options:
+        columns: 6
+      state_content:
+      - power_display
+      tap_action:
+        action: more-info
+    - type: tile
+      entity: sensor.ble_shadow_pack4_soc
+      name: Hottest cell
+      icon: mdi:thermometer
+      color: deep-orange
+      grid_options:
+        columns: 6
+      state_content:
+      - temperature_display
+      tap_action:
+        action: more-info
+    - type: tile
+      entity: sensor.ble_shadow_pack4_soc
+      name: Cell spread
+      icon: mdi:arrow-expand-vertical
+      color: blue
+      grid_options:
+        columns: 6
+      state_content:
+      - spread_display
+      tap_action:
+        action: more-info
+    - type: tile
+      entity: sensor.ble_shadow_pack4_soc
+      name: Balancing
+      icon: mdi:scale-balance
+      color: purple
+      grid_options:
+        columns: 6
+      state_content:
+      - balancing_display
+      tap_action:
+        action: more-info
+    - type: markdown
+      text_only: true
+      content: '{% if has_value(''sensor.ble_shadow_pack4_soc'') %}{{ state_attr(''sensor.ble_shadow_pack4_soc'',
+        ''state_label'') | title }} · {% if state_attr(''sensor.ble_shadow_pack4_soc'',''problem'') %}**Check pack**{%
+        elif state_attr(''sensor.ble_shadow_pack4_soc'',''alarm_text'') == ''none'' %}OK{% endif %}{% if state_attr(''sensor.ble_shadow_pack4_soc'',''alarm_text'')
+        != ''none'' %} · {{ state_attr(''sensor.ble_shadow_pack4_soc'',''alarm_text'') }}{% endif %}{% else %}Waiting
+        for Bluetooth{% endif %}'
+  - type: grid
+    cards:
+    - type: heading
+      heading: Pack 1 · Cell voltages (V)
+      heading_style: title
+      icon: mdi:grid
+      badges: []
+    - type: markdown
+      content: '{% set source = ''sensor.ble_shadow_pack1_soc'' %}
+
+        {% set cells = state_attr(source, ''cells'') %}
+
+        {% set balancing = state_attr(source, ''balancing_cells'') or [] %}
+
+        {% if has_value(source) and cells is sequence and cells | count == 16 %}
+
+        <table width="100%">
+
+        {% for row in cells | batch(4) %}
+
+        {% set n = loop.index0 * 4 %}
+
+        <tr>
+
+        {% for v in row %}
+
+        {% set idx = n + loop.index %}
+
+        <td align="center"><small>{{ ''%02d'' | format(idx) }}{% if idx in balancing %} ⚡{% endif %}</small><br>{%
+        if v == cells | min and v != cells | max %}<b>↓{% elif v == cells | max and v != cells | min %}<b>↑{% endif
+        %}{{ ''%.3f'' | format(v) }}{% if v in [cells | min, cells | max] and cells | min != cells | max %}</b>{%
+        endif %}</td>
+
+        {% endfor %}
+
+        </tr>
+
+        {% endfor %}
+
+        </table>
+
+        {% else %}
+
+        Cell readings unavailable.
+
+        {% endif %}'
+      grid_options:
+        columns: 12
+        rows: auto
+  - type: grid
+    cards:
+    - type: heading
+      heading: Pack 2 · Cell voltages (V)
+      heading_style: title
+      icon: mdi:grid
+      badges: []
+    - type: markdown
+      content: '{% set source = ''sensor.ble_shadow_pack2_soc'' %}
+
+        {% set cells = state_attr(source, ''cells'') %}
+
+        {% set balancing = state_attr(source, ''balancing_cells'') or [] %}
+
+        {% if has_value(source) and cells is sequence and cells | count == 16 %}
+
+        <table width="100%">
+
+        {% for row in cells | batch(4) %}
+
+        {% set n = loop.index0 * 4 %}
+
+        <tr>
+
+        {% for v in row %}
+
+        {% set idx = n + loop.index %}
+
+        <td align="center"><small>{{ ''%02d'' | format(idx) }}{% if idx in balancing %} ⚡{% endif %}</small><br>{%
+        if v == cells | min and v != cells | max %}<b>↓{% elif v == cells | max and v != cells | min %}<b>↑{% endif
+        %}{{ ''%.3f'' | format(v) }}{% if v in [cells | min, cells | max] and cells | min != cells | max %}</b>{%
+        endif %}</td>
+
+        {% endfor %}
+
+        </tr>
+
+        {% endfor %}
+
+        </table>
+
+        {% else %}
+
+        Cell readings unavailable.
+
+        {% endif %}'
+      grid_options:
+        columns: 12
+        rows: auto
+  - type: grid
+    cards:
+    - type: heading
+      heading: Pack 3 · Cell voltages (V)
+      heading_style: title
+      icon: mdi:grid
+      badges: []
+    - type: markdown
+      content: '{% set source = ''sensor.ble_shadow_pack3_soc'' %}
+
+        {% set cells = state_attr(source, ''cells'') %}
+
+        {% set balancing = state_attr(source, ''balancing_cells'') or [] %}
+
+        {% if has_value(source) and cells is sequence and cells | count == 16 %}
+
+        <table width="100%">
+
+        {% for row in cells | batch(4) %}
+
+        {% set n = loop.index0 * 4 %}
+
+        <tr>
+
+        {% for v in row %}
+
+        {% set idx = n + loop.index %}
+
+        <td align="center"><small>{{ ''%02d'' | format(idx) }}{% if idx in balancing %} ⚡{% endif %}</small><br>{%
+        if v == cells | min and v != cells | max %}<b>↓{% elif v == cells | max and v != cells | min %}<b>↑{% endif
+        %}{{ ''%.3f'' | format(v) }}{% if v in [cells | min, cells | max] and cells | min != cells | max %}</b>{%
+        endif %}</td>
+
+        {% endfor %}
+
+        </tr>
+
+        {% endfor %}
+
+        </table>
+
+        {% else %}
+
+        Cell readings unavailable.
+
+        {% endif %}'
+      grid_options:
+        columns: 12
+        rows: auto
+  - type: grid
+    cards:
+    - type: heading
+      heading: Pack 4 · Cell voltages (V)
+      heading_style: title
+      icon: mdi:grid
+      badges: []
+    - type: markdown
+      content: '{% set source = ''sensor.ble_shadow_pack4_soc'' %}
+
+        {% set cells = state_attr(source, ''cells'') %}
+
+        {% set balancing = state_attr(source, ''balancing_cells'') or [] %}
+
+        {% if has_value(source) and cells is sequence and cells | count == 16 %}
+
+        <table width="100%">
+
+        {% for row in cells | batch(4) %}
+
+        {% set n = loop.index0 * 4 %}
+
+        <tr>
+
+        {% for v in row %}
+
+        {% set idx = n + loop.index %}
+
+        <td align="center"><small>{{ ''%02d'' | format(idx) }}{% if idx in balancing %} ⚡{% endif %}</small><br>{%
+        if v == cells | min and v != cells | max %}<b>↓{% elif v == cells | max and v != cells | min %}<b>↑{% endif
+        %}{{ ''%.3f'' | format(v) }}{% if v in [cells | min, cells | max] and cells | min != cells | max %}</b>{%
+        endif %}</td>
+
+        {% endfor %}
+
+        </tr>
+
+        {% endfor %}
+
+        </table>
+
+        {% else %}
+
+        Cell readings unavailable.
+
+        {% endif %}'
+      grid_options:
+        columns: 12
+        rows: auto
+  header:
+    card:
+      type: markdown
+      text_only: true
+      content: '**Seplos Bluetooth** &nbsp; · &nbsp; {% set w = states(''sensor.ble_shadow_power'') | float(none)
+        %}
+
+        {% set packs = ''sensor.ble_shadow_packs_reporting'' %}
+
+        {% set count = states(packs) | int(0) if has_value(packs) else none %}
+
+        {% if w == none or count == none %}
+
+        **Stack data unavailable**
+
+        {% else %}
+
+        **{% if w == 0 %}Idle{% else %}{{ ''Charging'' if w > 0 else ''Discharging'' }} at {{ ''%.2f'' | format(w
+        | abs / 1000) }} kW{% endif %}** &nbsp; · &nbsp; {{ count }} of 4 packs reporting{% if count < 4 %} · Partial
+        totals{% endif %}
+
+        {% endif %}'
+    layout: center
+    badges_position: bottom
+    badges_wrap: wrap
