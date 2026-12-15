@@ -1,15 +1,14 @@
-# Seplos V3 Bluetooth reader
+# Seplos V3 battery monitoring over Bluetooth (BLE)
 
-One Bluetooth connection shows all four packs and 64 cell voltages in Home Assistant.
+Check each pack’s charge, temperature and cell voltages over one Bluetooth Low Energy connection.
+Use Python for a single snapshot or the Home Assistant app for continuous MQTT monitoring.
 
 ![Bluetooth readings for four packs with charge bars, power, temperature, balancing and cell voltages](docs/bluetooth.png)
 
-[Primary dashboard YAML](examples/dashboard.yaml) · [Bluetooth view shown above](examples/shadow-dashboard.yaml) · [Installation screenshots](docs/install/README.md)
+**Tested on four Fogstar Energy Stackable 5.12 kWh batteries.**
+One connection to the master returned all 64 cell voltages without a USB cable.
 
-The [Home Assistant Bluetooth app](https://github.com/mneveroff/home-assistant-apps/tree/main/seplos_ble) provides continuous readings over MQTT.
-The screenshot uses only Bluetooth data from the app's shadow topics and [optional MQTT sensors](https://github.com/mneveroff/home-assistant-apps/blob/main/examples/demo/bluetooth.yaml).
-For a Bluetooth-only installation, select primary mode with a fixed pack count and use the primary dashboard.
-No USB cable or inverter integration is needed.
+[Check compatibility](#battery-compatibility) · [Home Assistant app](https://github.com/mneveroff/home-assistant-apps/tree/main/seplos_ble) · [Python setup](#run) · [Dashboard YAML](examples/dashboard.yaml) · [Installation screenshots](docs/install/README.md)
 
 ## Add inverter readings
 
@@ -20,30 +19,58 @@ No USB cable or inverter integration is needed.
 Choose one source for the inverter readings.
 The battery cards stay the same.
 
-- **[E-Linter Local](https://github.com/mneveroff/elinter-local)** supplies the solar, house and grid readings shown here using a compatible Ethernet logger.
+- **[E-Linter Local](https://github.com/mneveroff/sunsynk-elinter-local)** supplies the solar, house and grid readings shown here using a compatible Ethernet logger.
   The example uses its default entity IDs.
 - **[KellerZA Sunsynk](https://github.com/kellerza/sunsynk)** reads a compatible inverter over RS485 Modbus and publishes to MQTT.
   Use the [Modbus dashboard YAML](examples/unified-modbus.yaml) for a single signed grid reading.
   It uses the `ss_` prefix and `sensor.ss_grid_ct_power` from the tested setup.
   Match the entity IDs to your installation and verify the sign against a known import or export.
 
-The Unified screenshot uses Seplos USB.
-For the same view over Bluetooth, use primary mode.
-It supplies the same battery entity IDs as [Seplos USB](https://github.com/mneveroff/seplos-v3-passive-mqtt).
-Stop the USB publisher before switching to Bluetooth primary.
+The Unified screenshot uses [Seplos USB](https://github.com/mneveroff/seplos-v3-rs485).
+Bluetooth in primary mode supplies the same battery entities.
+
+## Battery compatibility
+
+Check the **Bluetooth interface on the master pack**.
+A working RS485 cable or a device appearing in a phone scan does not establish BLE compatibility.
+
+| Battery or board | Status | Evidence |
+| --- | --- | --- |
+| [Fogstar Energy Stackable 48 V 5.12 kWh](https://www.fogstar.co.uk/products/fogstar-energy-stackable-5kwh-battery) | **Verified** | One four-pack installation, tested with Linux, BlueZ and Bleak 3.0.2. Pack charge and cell readings were cross-checked against USB. |
+| Seplos [B-48100-B](https://seplos.com/seplos-48v-100a-lifepo4-bms-3-b.html) or [B-48200-B](https://seplos.com/seplos-48v-200a-bms-3-b.html) in a 16S LiFePO4 pack | **Untested candidate** | Seplos documents V3 and Bluetooth monitoring. The exact Bluetooth services and replies need checking. |
+| Seplos [Mason 280](https://seplos.com/seplos-mason-280ah-48v-diy-battery-kit.html) or [280L](https://seplos.com/seplos-mason-280ah-48v-diy-lifepo4-battery-kit.html) | **Check the board** | Look for a V3 board with Bluetooth enabled. The kit name alone is insufficient. |
+| [NKON ESS Eco 51.2 V 16.1 kWh](https://www.nkon.nl/en/nkon-ess-eco-s-51-2v-16-1kwh-thuisbatterij.html) | **Bluetooth unconfirmed** | NKON lists Seplos V3 and RS485 but does not specify the Bluetooth interface. |
+
+The reader expects a Seplos BMS 3.0 with 16 cells per pack (16S).
+Other cell counts, Seplos V2 and V4, and direct connections to a JK balancer are outside the tested configuration.
+
+<details>
+<summary>What counts as a compatible Bluetooth connection?</summary>
+
+The scanner looks for service `FFF0`.
+The reader matches the exact name, sends Modbus read requests through `FFF2` and receives notifications through `FFF1`.
+It needs the stack summary at `0x2000` and each pack’s status, cells and flags at `0x1000`, `0x1100` and `0x1200`.
+The [aiobmsble Seplos driver](https://github.com/patman15/aiobmsble/blob/main/aiobmsble/bms/seplos_bms.py) uses several of the same register groups.
+A complete snapshot still needs all four reads.
+
+</details>
 
 ## Bluetooth setup
 
-The app includes an eight-second scanner.
-Check the candidate against the phone app before copying its name.
+Disconnect the phone before scanning.
+In the Home Assistant app, choose **Open Web UI → Scan nearby devices**.
+Confirm the name against the Seplos app before copying it.
 
 ![Bluetooth setup with an example name](docs/picker.png)
 
-For a one-off diagnostic, the standalone Python reader prints a JSON snapshot and disconnects.
-It runs without Home Assistant or an MQTT broker.
+- **Bluetooth only** — Select primary mode and a fixed pack count. Stop any existing USB publisher first.
+- **Alongside USB** — Leave the app in shadow mode. The [Bluetooth view above](examples/shadow-dashboard.yaml) uses only shadow readings through [optional MQTT sensors](https://github.com/mneveroff/home-assistant-apps/blob/main/examples/demo/bluetooth.yaml).
 
-Tested on Linux with BlueZ and Bleak 3.0.2 against a Fogstar Energy Stackable system with four 5.12 kWh packs.
-Compatibility with other firmware and models is unconfirmed.
+## Reporting another model
+
+Open an issue with the battery model, BMS revision, firmware if known and number of packs.
+Say whether the scanner found a candidate, a complete snapshot arrived and the cell voltages agreed with the battery display.
+Leave out Bluetooth names, addresses, serial numbers and raw logs.
 
 ## Run
 
@@ -60,6 +87,8 @@ export SEPLOS_NAME
 .venv/bin/python seplos_ble.py
 ```
 
+Run `.venv/bin/python picker.py` to list nearby candidates without connecting.
+The eight-second scan can also find unrelated devices.
 If the device is absent, check Bluetooth permissions and range.
 The reader waits up to 25 seconds for an advertisement.
 A missing or corrupt reply aborts the snapshot with a nonzero exit status.
@@ -88,5 +117,3 @@ Run `python3 -m unittest -v` for hardware-free tests.
 The register layout follows the Seplos V3 Modbus protocol.
 The alarm labels and CRC routine come from my MIT-licensed Seplos passive MQTT reader.
 The [community Seplos driver](https://github.com/piohei/seplos-bms-ble-ha/blob/main/custom_components/bms_ble/plugins/seplos_bms.py) helped identify the Bluetooth service and register groups.
-
-To list nearby candidates, run `.venv/bin/python picker.py` after installing the requirements. The scan only observes advertisements for eight seconds. FFF0 is shared with unrelated devices. Confirm the name and avoid ambiguous duplicates.
