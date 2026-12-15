@@ -3,16 +3,21 @@
 [![HA apps release](https://img.shields.io/github/v/release/mneveroff/home-assistant-apps?include_prereleases&label=HA%20apps)](https://github.com/mneveroff/home-assistant-apps/releases)
 [![App image builds](https://img.shields.io/github/actions/workflow/status/mneveroff/home-assistant-apps/images.yml?event=push&label=app%20images)](https://github.com/mneveroff/home-assistant-apps/actions/workflows/images.yml)
 [![MIT licence](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
+[![Sponsor on GitHub](https://img.shields.io/badge/Sponsor-mneveroff-ea4aaa)](https://github.com/sponsors/mneveroff)
 
 Check each pack’s charge, temperature and cell voltages over one Bluetooth Low Energy connection.
 The Home Assistant app publishes readings continuously over MQTT.
 
-[Install in Home Assistant](#installation) · [Compatibility](#battery-compatibility) · [Dashboard YAML](examples/dashboard.yaml) · [Python snapshot](#run) · [HA Community](https://community.home-assistant.io/t/1039835)
+[![Add the app repository to Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fmneveroff%2Fhome-assistant-apps)
+
+[Installation guide](#installation) · [Compatibility](#battery-compatibility) · [Dashboard YAML](examples/dashboard.yaml) · [Python snapshot](#run) · [HA Community](https://community.home-assistant.io/t/1039835)
 
 ![Bluetooth readings for four packs with charge bars, power, temperature, balancing and cell voltages](docs/bluetooth.png)
 
 **Tested on four Fogstar Energy Stackable 5.12 kWh batteries.**
 One connection to the master returned all 64 cell voltages without a USB cable.
+
+If this helped you, you can [sponsor me on GitHub](https://github.com/sponsors/mneveroff) or [buy me a pint](https://neveroff.dev/blog/2024-03-12-stripe-payment-link-file-download-with-email#support-me-directly).
 
 ## Installation
 
@@ -21,9 +26,7 @@ One connection to the master returned all 64 cell voltages without a USB cable.
 Use **Home Assistant OS** with a running MQTT broker and the [MQTT integration](https://www.home-assistant.io/integrations/mqtt/).
 If you need a broker, install **Mosquitto broker** from **Settings → Apps → Install app**, start it and confirm MQTT under **Settings → Devices & services**.
 
-[![Add the app repository to Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fmneveroff%2Fhome-assistant-apps)
-
-1. Click the button and confirm **Add**. To add it manually, open **Settings → Apps → Install app → ⋮ → Repositories**, paste `https://github.com/mneveroff/home-assistant-apps` and select **Add**.
+1. [Add the app repository](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fmneveroff%2Fhome-assistant-apps) and confirm **Add**. To add it manually, open **Settings → Apps → Install app → ⋮ → Repositories**, paste `https://github.com/mneveroff/home-assistant-apps` and select **Add**.
 2. Open **Settings → Apps → Install app**, search for **Seplos V3 Bluetooth** and select **Install**. Leave the MQTT host blank if you use the Mosquitto app.
 3. Use a Bluetooth adapter on the Home Assistant host. Disconnect the phone app, start with the device name blank and [scan for the stack](#bluetooth-setup). Paste the confirmed name into **Configuration**.
 4. For Bluetooth alone, stop any existing USB publisher, choose **primary** and set the pack count. To keep USB running, leave **shadow** selected. Shadow mode skips MQTT discovery.
@@ -63,7 +66,7 @@ A complete snapshot still needs all four reads.
 | --- | --- | --- | --- |
 | No independent reports yet | | | |
 
-[Report your setup](https://github.com/mneveroff/seplos-v3-ble/issues/new?template=compatibility.yml) · [Browse all reports](https://github.com/mneveroff/seplos-v3-ble/issues?q=is%3Aissue%20label%3Acompatibility) · [Discuss on the HA forum](https://community.home-assistant.io/t/1039835)
+[Report your setup](https://github.com/mneveroff/home-assistant-apps/issues/new?template=seplos-ble.yml) · [Browse all reports](https://github.com/mneveroff/home-assistant-apps/issues?q=is%3Aissue%20label%3Acompatibility%20label%3Aseplos-ble) · [Discuss on the HA forum](https://community.home-assistant.io/t/1039835)
 
 I’ll add results here after checking the hardware details.
 A report applies to the model and connection tested.
@@ -100,7 +103,7 @@ Confirm the name against the Seplos app before copying it.
 
 ## Reporting another model
 
-[Open the compatibility form](https://github.com/mneveroff/seplos-v3-ble/issues/new?template=compatibility.yml) with the battery model, BMS revision, firmware if known and number of packs.
+[Open the compatibility form](https://github.com/mneveroff/home-assistant-apps/issues/new?template=seplos-ble.yml) with the battery model, BMS revision, firmware if known and number of packs.
 Say whether the scanner found a candidate, a complete snapshot arrived and the cell voltages agreed with the battery display.
 Leave out Bluetooth names, addresses, serial numbers and raw logs.
 
@@ -149,3 +152,10 @@ Run `python3 -m unittest -v` for hardware-free tests.
 The register layout follows the Seplos V3 Modbus protocol.
 The alarm labels and CRC routine come from my MIT-licensed Seplos passive MQTT reader.
 The [community Seplos driver](https://github.com/piohei/seplos-bms-ble-ha/blob/main/custom_components/bms_ble/plugins/seplos_bms.py) helped identify the Bluetooth service and register groups.
+
+## Support my work
+
+If this project has helped you, you can [sponsor me on GitHub](https://github.com/sponsors/mneveroff) or [buy me a pint via Stripe or crypto](https://neveroff.dev/blog/2024-03-12-stripe-payment-link-file-download-with-email#support-me-directly).
+
+If you're in the UK and already planning to switch to Octopus Energy, you can use [my referral link](https://share.octopus.energy/vivid-trumpet-837).
+If your switch qualifies, both you and I receive account credit.
