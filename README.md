@@ -52,3 +52,5 @@ Run `python3 -m unittest -v` for hardware-free tests.
 The register layout follows the Seplos V3 Modbus protocol.
 The alarm labels and CRC routine come from my MIT-licensed Seplos passive MQTT reader.
 The [community Seplos driver](https://github.com/piohei/seplos-bms-ble-ha/blob/main/custom_components/bms_ble/plugins/seplos_bms.py) helped identify the Bluetooth service and register groups.
+
+To list nearby candidates, run `.venv/bin/python picker.py` after installing the requirements. The scan only observes advertisements for eight seconds. FFF0 is shared with unrelated devices. Confirm the name and avoid ambiguous duplicates.
