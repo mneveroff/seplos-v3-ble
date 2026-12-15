@@ -32,7 +32,7 @@ Leave **Bluetooth device name** blank and select **Start**. This starts the scan
 
 Paste the name into **Configuration → Bluetooth device name**. If the stack is missing, disconnect any other Bluetooth reader and scan again, or enter the exact name manually. The name may contain a serial number.
 
-Set **Expected battery packs** to the physical count. Choose **Publishing mode** and save.
+Set **Number of battery packs** to the physical count. Choose **Publishing mode** and save.
 
 - **Bluetooth as the main reader** — Stop any USB publisher and disable its automatic restart before choosing **primary**. The two readers share device IDs.
 - **Compare with USB** — Keep the default **shadow** mode. The wired reader continues to supply existing devices.
