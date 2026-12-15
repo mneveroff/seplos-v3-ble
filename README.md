@@ -12,6 +12,8 @@ One connection to the master returned all 64 cell voltages without a USB cable.
 
 ## Installation
 
+[Step-by-step installation with screenshots](docs/install/README.md)
+
 Use **Home Assistant OS** with a running MQTT broker and the [MQTT integration](https://www.home-assistant.io/integrations/mqtt/).
 If you need a broker, install **Mosquitto broker** from **Settings → Apps → Install app**, start it and confirm MQTT under **Settings → Devices & services**.
 
@@ -23,7 +25,7 @@ If you need a broker, install **Mosquitto broker** from **Settings → Apps → 
 4. For Bluetooth alone, stop any existing USB publisher, choose **primary** and set the pack count. To keep USB running, leave **shadow** selected. Shadow mode skips MQTT discovery.
 5. Save and restart. Check **Log** for fresh readings. In primary mode, find the packs under **Settings → Devices & services → MQTT**.
 
-[Configuration guide](https://github.com/mneveroff/home-assistant-apps/blob/main/seplos_ble/DOCS.md) · [Installation screenshots](docs/install/README.md) · [Dashboard YAML](examples/dashboard.yaml)
+[Configuration guide](https://github.com/mneveroff/home-assistant-apps/blob/main/seplos_ble/DOCS.md) · [Dashboard YAML](examples/dashboard.yaml)
 
 ## Battery compatibility
 
