@@ -1,9 +1,13 @@
 # Seplos V3 battery monitoring over Bluetooth (BLE)
 
+[![HA apps release](https://img.shields.io/github/v/release/mneveroff/home-assistant-apps?include_prereleases&label=HA%20apps)](https://github.com/mneveroff/home-assistant-apps/releases)
+[![App image builds](https://img.shields.io/github/actions/workflow/status/mneveroff/home-assistant-apps/images.yml?event=push&label=app%20images)](https://github.com/mneveroff/home-assistant-apps/actions/workflows/images.yml)
+[![MIT licence](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
+
 Check each pack’s charge, temperature and cell voltages over one Bluetooth Low Energy connection.
 The Home Assistant app publishes readings continuously over MQTT.
 
-[Install in Home Assistant](#installation) · [Compatibility](#battery-compatibility) · [Dashboard YAML](examples/dashboard.yaml) · [Python snapshot](#run)
+[Install in Home Assistant](#installation) · [Compatibility](#battery-compatibility) · [Dashboard YAML](examples/dashboard.yaml) · [Python snapshot](#run) · [HA Community](https://community.home-assistant.io/t/1039835)
 
 ![Bluetooth readings for four packs with charge bars, power, temperature, balancing and cell voltages](docs/bluetooth.png)
 
@@ -53,6 +57,17 @@ A complete snapshot still needs all four reads.
 
 </details>
 
+## Community reports
+
+| Battery and BMS | Packs detected | Result | Report |
+| --- | --- | --- | --- |
+| No independent reports yet | | | |
+
+[Report your setup](https://github.com/mneveroff/seplos-v3-ble/issues/new?template=compatibility.yml) · [Browse all reports](https://github.com/mneveroff/seplos-v3-ble/issues?q=is%3Aissue%20label%3Acompatibility) · [Discuss on the HA forum](https://community.home-assistant.io/t/1039835)
+
+I’ll add results here after checking the hardware details.
+A report applies to the model and connection tested.
+
 ## Add inverter readings
 
 ![Unified dashboard with solar production, household demand, grid flow and four battery packs](docs/unified.png)
@@ -62,7 +77,7 @@ A complete snapshot still needs all four reads.
 Choose one source for the inverter readings.
 The battery cards stay the same.
 
-- **[E-Linter Local](https://github.com/mneveroff/sunsynk-elinter-local)** supplies the solar, house and grid readings shown here using a compatible Ethernet logger.
+- **[E-Linter Local](https://github.com/mneveroff/sunsynk-elinter-local)** supplies the solar, house and grid readings shown here using a compatible logger over Ethernet or Wi-Fi.
   The example uses its default entity IDs.
 - **[KellerZA Sunsynk](https://github.com/kellerza/sunsynk)** reads a compatible inverter over RS485 Modbus and publishes to MQTT.
   Use the [Modbus dashboard YAML](examples/unified-modbus.yaml) for a single signed grid reading.
@@ -85,7 +100,7 @@ Confirm the name against the Seplos app before copying it.
 
 ## Reporting another model
 
-Open an issue with the battery model, BMS revision, firmware if known and number of packs.
+[Open the compatibility form](https://github.com/mneveroff/seplos-v3-ble/issues/new?template=compatibility.yml) with the battery model, BMS revision, firmware if known and number of packs.
 Say whether the scanner found a candidate, a complete snapshot arrived and the cell voltages agreed with the battery display.
 Leave out Bluetooth names, addresses, serial numbers and raw logs.
 
