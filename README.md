@@ -1,5 +1,7 @@
 # Seplos V3 Bluetooth reader
 
+[Home Assistant installation screenshots](docs/install/README.md)
+
 Read a complete battery stack from one Bluetooth Low Energy connection.
 One run prints a JSON snapshot and disconnects.
 No USB cable, MQTT broker or Home Assistant installation is required.
@@ -8,6 +10,17 @@ Tested on Linux with BlueZ and Bleak 3.0.2 against a Fogstar Energy Stackable sy
 Compatibility with other firmware and models is unconfirmed.
 
 For continuous reading, MQTT discovery and USB comparison, see the [Home Assistant Bluetooth app](https://github.com/mneveroff/home-assistant-apps/tree/main/seplos_ble).
+
+## Home Assistant examples
+
+The [Bluetooth app](https://github.com/mneveroff/home-assistant-apps/tree/main/seplos_ble) includes an eight-second scanner. Check the candidate against the phone app before copying its name.
+
+![Bluetooth setup with an example name](docs/picker.png)
+
+In primary mode the [four-pack dashboard](examples/dashboard.yaml) uses the same entity IDs as USB. Stop the USB publisher first.
+In shadow mode use the [optional comparison sensors and view](https://github.com/mneveroff/home-assistant-apps/tree/main/examples). This preview uses a Bluetooth snapshot alongside the two other sources.
+
+![Comparing USB, Bluetooth and inverter readings](docs/sources.png)
 
 ## Run
 
