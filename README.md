@@ -8,7 +8,7 @@
 Check each pack’s charge, temperature and cell voltages over one Bluetooth Low Energy connection.
 The Home Assistant app publishes readings continuously over MQTT.
 
-[![Add the app repository to Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fmneveroff%2Fhome-assistant-apps)
+[![Open Seplos V3 Bluetooth in Home Assistant](https://my.home-assistant.io/badges/supervisor_app.svg)](https://my.home-assistant.io/redirect/supervisor_app/?app=b7fb3282_seplos_v3_ble&repository_url=https%3A%2F%2Fgithub.com%2Fmneveroff%2Fhome-assistant-apps)
 
 [Installation guide](#installation) · [Compatibility](#battery-compatibility) · [Dashboard YAML](examples/dashboard.yaml) · [Python snapshot](#run) · [HA Community](https://community.home-assistant.io/t/1039835)
 
@@ -26,13 +26,15 @@ If this helped you, you can [sponsor me on GitHub](https://github.com/sponsors/m
 Use **Home Assistant OS** with a running MQTT broker and the [MQTT integration](https://www.home-assistant.io/integrations/mqtt/).
 If you need a broker, install **Mosquitto broker** from **Settings → Apps → Install app**, start it and confirm MQTT under **Settings → Devices & services**.
 
-1. [Add the app repository](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fmneveroff%2Fhome-assistant-apps) and confirm **Add**. To add it manually, open **Settings → Apps → Install app → ⋮ → Repositories**, paste `https://github.com/mneveroff/home-assistant-apps` and select **Add**.
-2. Open **Settings → Apps → Install app**, search for **Seplos V3 Bluetooth** and select **Install**. Leave the MQTT host blank if you use the Mosquitto app.
+1. [Open Seplos V3 Bluetooth in Home Assistant](https://my.home-assistant.io/redirect/supervisor_app/?app=b7fb3282_seplos_v3_ble&repository_url=https%3A%2F%2Fgithub.com%2Fmneveroff%2Fhome-assistant-apps).
+   If asked to add the repository, select **Add**.
+2. Select **Install**.
+   Leave the MQTT host blank if you use the Mosquitto app.
 3. Use a Bluetooth adapter on the Home Assistant host. Disconnect the phone app, start with the device name blank and [scan for the stack](#bluetooth-setup). Paste the confirmed name into **Configuration**.
 4. For Bluetooth alone, stop any existing USB publisher, choose **primary** and set the pack count. To keep USB running, leave **shadow** selected. Shadow mode skips MQTT discovery.
 5. Save and restart. Check **Log** for fresh readings. In primary mode, find the packs under **Settings → Devices & services → MQTT**.
 
-[Configuration guide](https://github.com/mneveroff/home-assistant-apps/blob/main/seplos_ble/DOCS.md) · [Dashboard YAML](examples/dashboard.yaml)
+[Manual installation](docs/install/README.md#manual-installation) · [Configuration guide](https://github.com/mneveroff/home-assistant-apps/blob/main/seplos_ble/DOCS.md) · [Dashboard YAML](examples/dashboard.yaml)
 
 ## Battery Stack Card
 
