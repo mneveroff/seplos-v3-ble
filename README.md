@@ -1,4 +1,4 @@
-# Seplos V3 battery monitoring over Bluetooth (BLE)
+# Seplos V3 battery monitoring for Home Assistant over Bluetooth (BLE)
 
 [![HA apps release](https://img.shields.io/github/v/release/mneveroff/home-assistant-apps?include_prereleases&label=HA%20apps)](https://github.com/mneveroff/home-assistant-apps/releases)
 [![App image builds](https://img.shields.io/github/actions/workflow/status/mneveroff/home-assistant-apps/images.yml?event=push&label=app%20images)](https://github.com/mneveroff/home-assistant-apps/actions/workflows/images.yml)
@@ -6,35 +6,63 @@
 [![Sponsor on GitHub](https://img.shields.io/badge/Sponsor-mneveroff-ea4aaa)](https://github.com/sponsors/mneveroff)
 
 Check each pack’s charge, temperature and cell voltages over one Bluetooth Low Energy connection.
-The Home Assistant app publishes readings continuously over MQTT.
+Use Bluetooth on the Home Assistant host and an MQTT broker.
+Choose **primary** to create battery devices or **shadow** to compare with USB.
 
 [![Open Seplos V3 Bluetooth in Home Assistant](https://my.home-assistant.io/badges/supervisor_app.svg)](https://my.home-assistant.io/redirect/supervisor_app/?app=b7fb3282_seplos_v3_ble&repository_url=https%3A%2F%2Fgithub.com%2Fmneveroff%2Fhome-assistant-apps)
 
-[Installation guide](#installation) · [Compatibility](#battery-compatibility) · [Dashboard YAML](examples/dashboard.yaml) · [Python snapshot](#run) · [HA Community](https://community.home-assistant.io/t/1039835)
+[Installation](#installation) · [Dashboard](#home-assistant-dashboard) · [Compatibility](#battery-compatibility) · [Python snapshot](#run) · [HA Community](https://community.home-assistant.io/t/1039835) · [Support](#support-my-work)
 
-![Bluetooth readings for four packs with charge bars, power, temperature, balancing and cell voltages](docs/bluetooth.png)
+[![Bluetooth readings for four packs with charge bars, power, temperature, balancing and cell voltages](docs/bluetooth.png)](examples/README.md#shadow-dashboard)
+
+[Recreate this shadow view](examples/README.md#shadow-dashboard) · [Use Bluetooth alone](#home-assistant-dashboard)
 
 **Tested on four Fogstar Energy Stackable 5.12 kWh batteries.**
 One connection to the master returned all 64 cell voltages without a USB cable.
 
-If this helped you, you can [sponsor me on GitHub](https://github.com/sponsors/mneveroff) or [buy me a pint](https://donate.stripe.com/dR6fZJ5Tu4yA2pq145).
-
 ## Installation
 
-[Step-by-step installation with screenshots](docs/install/README.md)
+Use Home Assistant OS with a running [MQTT broker and integration](docs/install/README.md#1-open-the-app).
+[Open Seplos V3 Bluetooth in Home Assistant](https://my.home-assistant.io/redirect/supervisor_app/?app=b7fb3282_seplos_v3_ble&repository_url=https%3A%2F%2Fgithub.com%2Fmneveroff%2Fhome-assistant-apps) and select **Install**.
+If prompted, add the repository first.
 
-Use **Home Assistant OS** with a running MQTT broker and the [MQTT integration](https://www.home-assistant.io/integrations/mqtt/).
-If you need a broker, install **Mosquitto broker** from **Settings → Apps → Install app**, start it and confirm MQTT under **Settings → Devices & services**.
+1. Disconnect the phone app and start with the device name blank.
+   Choose **Open Web UI → Scan nearby devices** and confirm the name in the Seplos app.
+2. Paste it into **Configuration**.
+   For Bluetooth alone, stop any USB publisher and its automatic restart, select **primary** and set the pack count.
+   To keep USB running, leave **shadow** selected.
+3. Save, restart and check **Log** for a fresh reading.
+   Only primary mode creates devices under **Settings → Devices & services → MQTT**.
 
-1. [Open Seplos V3 Bluetooth in Home Assistant](https://my.home-assistant.io/redirect/supervisor_app/?app=b7fb3282_seplos_v3_ble&repository_url=https%3A%2F%2Fgithub.com%2Fmneveroff%2Fhome-assistant-apps).
-   If asked to add the repository, select **Add**.
-2. Select **Install**.
-   Leave the MQTT host blank if you use the Mosquitto app.
-3. Use a Bluetooth adapter on the Home Assistant host. Disconnect the phone app, start with the device name blank and [scan for the stack](#bluetooth-setup). Paste the confirmed name into **Configuration**.
-4. For Bluetooth alone, stop any existing USB publisher, choose **primary** and set the pack count. To keep USB running, leave **shadow** selected. Shadow mode skips MQTT discovery.
-5. Save and restart. Check **Log** for fresh readings. In primary mode, find the packs under **Settings → Devices & services → MQTT**.
+[Setup with screenshots](docs/install/README.md) · [Manual installation](docs/install/README.md#manual-installation) · [All settings](https://github.com/mneveroff/home-assistant-apps/blob/main/seplos_ble/DOCS.md)
 
-[Manual installation](docs/install/README.md#manual-installation) · [Configuration guide](https://github.com/mneveroff/home-assistant-apps/blob/main/seplos_ble/DOCS.md) · [Dashboard YAML](examples/dashboard.yaml)
+## Home Assistant dashboard
+
+Choose a [card for an existing dashboard](#battery-stack-card) or a [complete dashboard with three views](#full-dashboard-with-built-in-cards).
+
+### Battery Stack Card
+
+To compare packs on an existing dashboard, install the optional [Battery Stack Card](https://github.com/mneveroff/battery-stack-card).
+It finds the default pack sensors automatically in **primary** mode.
+Select **Show cells** to compare individual voltages.
+
+[<img src="https://raw.githubusercontent.com/mneveroff/battery-stack-card/main/docs/overview.png" alt="Battery Stack Card comparing charge, power and cell spread across four packs" width="640">](https://github.com/mneveroff/battery-stack-card#configure-sensors)
+
+[![Open Battery Stack Card in Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=mneveroff&repository=battery-stack-card&category=plugin)
+
+[Add the card to a dashboard](https://github.com/mneveroff/battery-stack-card#installation) · [Choose sensors manually](https://github.com/mneveroff/battery-stack-card#configure-sensors)
+
+### Full dashboard with built-in cards
+
+The example gives you three views on a new dashboard.
+**Packs** shows how the batteries share the load, **Cells** highlights voltage differences and **Trends** charts the last 24 hours.
+The YAML uses built-in cards and expects four packs with Bluetooth in **primary** mode.
+
+1. [Open the dashboard YAML](https://raw.githubusercontent.com/mneveroff/seplos-v3-ble/main/examples/dashboard.yaml) and copy the whole file.
+2. [Open Dashboards in Home Assistant](https://my.home-assistant.io/redirect/lovelace_dashboards/) and create a new empty dashboard.
+3. On that dashboard, select **Edit → ⋮ → Raw configuration editor**, paste the YAML and save.
+
+[Setup and pack count adjustments](https://github.com/mneveroff/home-assistant-apps/tree/main/examples#battery-dashboard) · [Use the shadow view with USB](examples/README.md#shadow-dashboard)
 
 ## From scan to pack readings
 
@@ -45,14 +73,6 @@ This example uses a simulated Bluetooth advertisement and sample readings from f
 | Scan in the app | Pack 4 in Home Assistant |
 | --- | --- |
 | <img src="docs/picker.png" width="330" alt="Bluetooth scan with the example name DEMO-STACK and a Copy name button"> | <img src="docs/pack-sensors.png" width="330" alt="Battery pack 4 showing alarms, balancing, cell voltages and temperatures"> |
-
-## Battery Stack Card
-
-[Compare packs side by side](https://github.com/mneveroff/battery-stack-card) and expand the cell voltages when needed.
-[Open the card in Marketplace](https://my.home-assistant.io/redirect/marketplace_repository/?owner=mneveroff&repository=battery-stack-card&category=plugin) and add **Battery Stack Card** to your dashboard.
-Use primary mode for automatic discovery.
-The card finds the default pack sensors automatically.
-The sample YAML dashboard also works without the card.
 
 ## Battery compatibility
 
@@ -82,90 +102,34 @@ A complete snapshot still needs all four reads.
 
 ## Community reports
 
-| Battery and BMS | Packs detected | Result | Report |
-| --- | --- | --- | --- |
-| No independent reports yet | | | |
+[Report your setup](https://github.com/mneveroff/home-assistant-apps/issues/new?template=seplos-ble.yml) · [Browse reports](https://github.com/mneveroff/home-assistant-apps/issues?q=is%3Aissue%20label%3Acompatibility%20label%3Aseplos-ble) · [HA Community](https://community.home-assistant.io/t/1039835)
 
-[Report your setup](https://github.com/mneveroff/home-assistant-apps/issues/new?template=seplos-ble.yml) · [Browse all reports](https://github.com/mneveroff/home-assistant-apps/issues?q=is%3Aissue%20label%3Acompatibility%20label%3Aseplos-ble) · [Discuss on the HA forum](https://community.home-assistant.io/t/1039835)
-
-I’ll add results here after checking the hardware details.
-A report applies to the model and connection tested.
+I’ll add reviewed results to the [compatibility table](#battery-compatibility).
+Partial results help too.
+Leave out serial numbers, addresses, credentials and raw logs.
 
 ## Add inverter readings
 
-![Unified dashboard with solar production, household demand, grid flow and four battery packs](docs/unified.png)
+Combine one primary Seplos reader with one inverter integration.
+The screenshot uses USB for the battery readings.
+Bluetooth in **primary** mode provides the same entities.
 
-[Unified dashboard YAML](examples/unified.yaml) · [All four demo views](https://github.com/mneveroff/home-assistant-apps/tree/main/examples/demo)
+![Solar production, home demand, grid flow and four battery packs](docs/unified.png)
 
-Choose one source for the inverter readings.
-The battery cards stay the same.
+- For a **stock Sunsynk logger**, [install E-Linter Direct](https://github.com/mneveroff/sunsynk-elinter-local#installation) and [copy the combined YAML](https://raw.githubusercontent.com/mneveroff/sunsynk-elinter-local/main/examples/unified.yaml).
+- For **wired Modbus**, [set up KellerZA Sunsynk](https://github.com/kellerza/sunsynk) and [copy the Modbus YAML](https://raw.githubusercontent.com/mneveroff/seplos-v3-rs485/main/examples/unified-modbus.yaml).
+  Check the `ss_` prefix and the sign of `sensor.ss_grid_ct_power` against a known import or export.
 
-- **[E-Linter Direct](https://github.com/mneveroff/sunsynk-elinter-local)** supplies the solar, house and grid readings shown here through the stock logger on a Sunsynk SYNK-5K-SG04LP1.
-  I tested the direct connection over Ethernet.
-  The example uses its default entity IDs.
-- **[KellerZA Sunsynk](https://github.com/kellerza/sunsynk)** reads a compatible inverter over RS485 Modbus and publishes to MQTT.
-  Use the [Modbus dashboard YAML](examples/unified-modbus.yaml) for a single signed grid reading.
-  It uses the `ss_` prefix and `sensor.ss_grid_ct_power` from the tested setup.
-  Match the entity IDs to your installation and verify the sign against a known import or export.
-
-The Unified screenshot uses [Seplos USB](https://github.com/mneveroff/seplos-v3-rs485).
-Bluetooth in primary mode supplies the same battery entities.
+[Install either dashboard](https://github.com/mneveroff/home-assistant-apps/tree/main/examples#install-a-dashboard) · [See all four demo views](https://github.com/mneveroff/home-assistant-apps/tree/main/examples/demo)
 
 ## Bluetooth setup
 
-Disconnect the phone before scanning.
-In the Home Assistant app, choose **Open Web UI → Scan nearby devices**.
-Confirm the name against the Seplos app before copying it.
-
-- For **Bluetooth only**, stop any existing USB publisher first.
-  Select primary mode and a fixed pack count.
-- To keep **USB** running, leave the app in shadow mode.
-  The [Bluetooth view above](examples/shadow-dashboard.yaml) uses only shadow readings through [optional MQTT sensors](https://github.com/mneveroff/home-assistant-apps/blob/main/examples/demo/bluetooth.yaml).
-
-## Reporting another model
-
-[Open the compatibility form](https://github.com/mneveroff/home-assistant-apps/issues/new?template=seplos-ble.yml) with the battery model, BMS revision, firmware if known and number of packs.
-Say whether the scanner found a candidate, a complete snapshot arrived and the cell voltages agreed with the battery display.
-Leave out Bluetooth names, addresses, serial numbers and raw logs.
+[Scan and select a stack](docs/install/README.md#3-configure-seplos-v3-bluetooth) · [Switch from USB](https://github.com/mneveroff/home-assistant-apps/blob/main/seplos_ble/DOCS.md#take-over-an-existing-usb-feed) · [Compare both readers](examples/README.md#shadow-dashboard)
 
 ## Run
 
-Use Python 3.11 or newer on a machine with a working BLE adapter.
-Close any phone app connected to the stack first.
-Use the exact advertised device name confirmed in the manufacturer's app.
-Keep it private because it may identify the battery.
-
-```sh
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-read -r -p 'Stack Bluetooth name: ' SEPLOS_NAME
-export SEPLOS_NAME
-.venv/bin/python seplos_ble.py
-```
-
-Run `.venv/bin/python picker.py` to list nearby candidates without connecting.
-The eight-second scan can also find unrelated devices.
-If the device is absent, check Bluetooth permissions and range.
-The reader waits up to 25 seconds for an advertisement.
-A missing or corrupt reply aborts the snapshot with a nonzero exit status.
-
-## What the result means
-
-The stack reports pack count, cycles, SOC and SOH in percent, voltage in volts and signed current in amps.
-Negative current indicates discharge on the tested system.
-The recommended currents are separate BMS readings at stack and pack level.
-They do not establish what a connected inverter received over CAN.
-The stack online and protected masks are raw unsigned integers.
-Each pack includes capacity in Ah, 16 cell voltages in mV, spread, temperatures in °C, switch states and decoded flags.
-Cell numbers start at one.
-The raw PIC field preserves status bits that have no decoded label.
-An empty alarm list means no recognised alarms in this sample.
-Balancing flags come from the Seplos BMS and cannot establish what a separate active balancer is doing.
-
-BLE writes carry only Modbus read requests for input registers and status bits.
-There are no configuration commands.
-Snapshots are sequential and can differ slightly from asynchronous RS485 observations.
-This is a diagnostic tool. It provides no safety controls or continuous supervision.
+For a one-off reading outside Home Assistant, [run the Python snapshot tool](docs/standalone.md).
+Stop any active Bluetooth reader before connecting.
 
 ## Development
 
@@ -176,7 +140,8 @@ The [community Seplos driver](https://github.com/piohei/seplos-bms-ble-ha/blob/m
 
 ## Support my work
 
-If this project has helped you, you can [sponsor me on GitHub](https://github.com/sponsors/mneveroff), [buy me a pint via Stripe](https://donate.stripe.com/dR6fZJ5Tu4yA2pq145) or [donate with crypto](https://neveroff.dev/blog/2024-03-12-stripe-payment-link-file-download-with-email#support-me-directly).
+If you found this useful, you can [sponsor me](https://github.com/sponsors/mneveroff), [buy me a pint](https://donate.stripe.com/dR6fZJ5Tu4yA2pq145) or [see other ways to help](https://github.com/mneveroff/home-assistant-apps/blob/main/SUPPORT.md).
 
-If you're in the UK and already planning to switch to Octopus Energy, you can use [my referral link](https://share.octopus.energy/vivid-trumpet-837).
-If your switch qualifies, both you and I receive account credit.
+## Licence
+
+[MIT](LICENSE)
