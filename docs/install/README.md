@@ -47,6 +47,7 @@ Select **Restart** and open **Log**.
 ![Running app and controls](ble-4.png)
 
 - **Primary** — Open **Settings → Devices & services → MQTT**. Check that **Battery** and each **Battery pack N** have fresh readings. Compare the pack count with the physical stack.
+  [See a Bluetooth scan and a pack device](../../README.md#from-scan-to-pack-readings).
 - **Shadow** — Open the MQTT integration’s **Configure** page and listen to `seplos_ble_shadow/stack/state`. Check that `packs_reporting` matches the stack and `oldest_block_at` advances across messages. Shadow mode creates no Home Assistant devices.
 
 If the app still shows scan-only mode, check that the copied name was saved and restart. Stop the app before reconnecting the phone.

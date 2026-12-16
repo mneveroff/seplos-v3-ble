@@ -36,6 +36,16 @@ If you need a broker, install **Mosquitto broker** from **Settings → Apps → 
 
 [Manual installation](docs/install/README.md#manual-installation) · [Configuration guide](https://github.com/mneveroff/home-assistant-apps/blob/main/seplos_ble/DOCS.md) · [Dashboard YAML](examples/dashboard.yaml)
 
+## From scan to pack readings
+
+One Bluetooth name can cover a whole stack.
+In **primary** mode, MQTT creates a device for the stack and one for each pack.
+This example uses a simulated Bluetooth advertisement and sample readings from four packs.
+
+| Scan in the app | Pack 4 in Home Assistant |
+| --- | --- |
+| <img src="docs/picker.png" width="330" alt="Bluetooth scan with the example name DEMO-STACK and a Copy name button"> | <img src="docs/pack-sensors.png" width="330" alt="Battery pack 4 showing alarms, balancing, cell voltages and temperatures"> |
+
 ## Battery Stack Card
 
 [Compare packs side by side](https://github.com/mneveroff/battery-stack-card) and expand the cell voltages when needed.
@@ -107,10 +117,10 @@ Disconnect the phone before scanning.
 In the Home Assistant app, choose **Open Web UI → Scan nearby devices**.
 Confirm the name against the Seplos app before copying it.
 
-![Bluetooth setup with an example name](docs/picker.png)
-
-- **Bluetooth only** — Select primary mode and a fixed pack count. Stop any existing USB publisher first.
-- **Alongside USB** — Leave the app in shadow mode. The [Bluetooth view above](examples/shadow-dashboard.yaml) uses only shadow readings through [optional MQTT sensors](https://github.com/mneveroff/home-assistant-apps/blob/main/examples/demo/bluetooth.yaml).
+- For **Bluetooth only**, stop any existing USB publisher first.
+  Select primary mode and a fixed pack count.
+- To keep **USB** running, leave the app in shadow mode.
+  The [Bluetooth view above](examples/shadow-dashboard.yaml) uses only shadow readings through [optional MQTT sensors](https://github.com/mneveroff/home-assistant-apps/blob/main/examples/demo/bluetooth.yaml).
 
 ## Reporting another model
 
